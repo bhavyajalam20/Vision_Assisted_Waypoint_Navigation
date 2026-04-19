@@ -1,0 +1,201 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+
+WorldInfo {
+  info [
+    "Two-path e-puck navigation with obstacle avoidance + First-Person View (FPV)."
+    "GREEN (bottom-right) = start.  RED (top-right) = end."
+    "Path 1 — CYAN  markers, right side, SHORT  (~1.50 m)  << robot follows this"
+    "Path 2 — ORANGE markers, left arc,  LONG   (~3.00 m)"
+    "One obstacle placed on Path 1 between GREEN and P1_W1 — robot detects via IR and avoids."
+    "FPV: Open the e-puck window to see the live camera feed from the robot's perspective."
+  ]
+  title "e-puck Two-Path + Obstacle Avoidance + FPV Camera"
+}
+Viewpoint {
+  orientation 0 0 1 0
+  position 0 0 3.2
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  rotation 0 1 0 0
+  floorSize 2 2
+}
+
+# ═══════════════════════════════════════════════════════
+#  START — GREEN  (bottom-right)
+# ═══════════════════════════════════════════════════════
+Solid {
+  translation 0.60 -0.75 0.01
+  name "green_start"
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0 0.85 0  emissiveColor 0 0.5 0 }
+      }
+      geometry Cylinder { height 0.025 radius 0.055 }
+    }
+  ]
+}
+
+# ═══════════════════════════════════════════════════════
+#  END — RED  (top-right)
+# ═══════════════════════════════════════════════════════
+Solid {
+  translation 0.60 0.75 0.01
+  name "red_end"
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 1 0 0  emissiveColor 0.6 0 0 }
+      }
+      geometry Cylinder { height 0.025 radius 0.055 }
+    }
+  ]
+}
+
+# ═══════════════════════════════════════════════════════
+#  PATH 1 — CYAN waypoints (right side, SHORT ~1.50 m)
+#  GREEN -> P1_W1 -> P1_W2 -> RED
+# ═══════════════════════════════════════════════════════
+Solid {
+  translation 0.65 -0.20 0.01
+  name "p1_w1"
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0 0.95 0.95  emissiveColor 0 0.55 0.65 }
+      }
+      geometry Cylinder { height 0.025 radius 0.038 }
+    }
+  ]
+}
+Solid {
+  translation 0.65 0.30 0.01
+  name "p1_w2"
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0 0.95 0.95  emissiveColor 0 0.55 0.65 }
+      }
+      geometry Cylinder { height 0.025 radius 0.038 }
+    }
+  ]
+}
+
+# ═══════════════════════════════════════════════════════
+#  PATH 2 — ORANGE waypoints (left arc, LONG ~3.00 m)
+#  GREEN -> P2_W1..P2_W5 -> RED
+# ═══════════════════════════════════════════════════════
+Solid {
+  translation 0.10 -0.65 0.01
+  name "p2_w1"
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 1 0.55 0  emissiveColor 0.55 0.28 0 }
+      }
+      geometry Cylinder { height 0.025 radius 0.032 }
+    }
+  ]
+}
+Solid {
+  translation -0.35 -0.40 0.01
+  name "p2_w2"
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 1 0.55 0  emissiveColor 0.55 0.28 0 }
+      }
+      geometry Cylinder { height 0.025 radius 0.032 }
+    }
+  ]
+}
+Solid {
+  translation -0.55 0.05 0.01
+  name "p2_w3"
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 1 0.55 0  emissiveColor 0.55 0.28 0 }
+      }
+      geometry Cylinder { height 0.025 radius 0.032 }
+    }
+  ]
+}
+Solid {
+  translation -0.35 0.50 0.01
+  name "p2_w4"
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 1 0.55 0  emissiveColor 0.55 0.28 0 }
+      }
+      geometry Cylinder { height 0.025 radius 0.032 }
+    }
+  ]
+}
+Solid {
+  translation 0.10 0.70 0.01
+  name "p2_w5"
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 1 0.55 0  emissiveColor 0.55 0.28 0 }
+      }
+      geometry Cylinder { height 0.025 radius 0.032 }
+    }
+  ]
+}
+
+# ═══════════════════════════════════════════════════════
+#  OBSTACLE 1 — placed on Path 1 between GREEN and P1_W1
+#  Position: (0.63, -0.47)  — squarely in the robot's way
+# ═══════════════════════════════════════════════════════
+Solid {
+  translation 0.63 -0.47 0.06
+  name "obstacle_1"
+  children [
+    Shape {
+      appearance Appearance {
+        material Material { diffuseColor 0.9 0.9 0.9  emissiveColor 0.3 0.3 0.3 }
+      }
+      geometry Box { size 0.10 0.10 0.12 }
+    }
+  ]
+  boundingObject Box { size 0.10 0.10 0.12 }
+  physics Physics { density 10000 }
+}
+
+
+# ═══════════════════════════════════════════════════════
+#  E-puck — spawns at GREEN, faces upward (+Y) toward RED
+# ═══════════════════════════════════════════════════════
+E-puck {
+  translation 0.60 -0.75 0
+  rotation 0 0 1 1.5708
+  name "e-puck2"
+  controller "epuck_waypoint_nav"
+  version "2"
+  camera_width 160
+  camera_height 120
+  window "e-puck"
+  turretSlot [
+    GPS {
+      name "gps"
+      accuracy 0.001
+    }
+    Display {
+      name "camera_display"
+      width 160
+      height 120
+    }
+  ]
+}
